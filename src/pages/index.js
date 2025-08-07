@@ -1,118 +1,257 @@
-import Image from 'next/image'
-import { Inter } from 'next/font/google'
+import Image from 'next/image';
+import { Patrick_Hand, Nunito_Sans } from 'next/font/google';
+import { FaWhatsapp, FaInstagram, FaCheckCircle } from 'react-icons/fa';
+import { BsFillGiftFill, BsPaletteFill, BsCameraFill } from 'react-icons/bs';
+import { motion } from 'framer-motion';
 
-const inter = Inter({ subsets: ['latin'] })
+const patrickHand = Patrick_Hand({ subsets: ['latin'], weight: '400' });
+const nunitoSans = Nunito_Sans({ subsets: ['latin'], weight: ['400', '700'] });
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+    },
+  },
+};
+
+function FeatureCard({ icon, title, children }) {
+  return (
+    <motion.div
+      variants={itemVariants}
+      className='flex flex-col items-center p-4 text-center transition-transform duration-300 transform bg-white shadow-lg rounded-xl hover:scale-105'
+    >
+      <div className='p-3 mb-3 text-2xl text-white bg-pink-400 rounded-full'>
+        {icon}
+      </div>
+      <h3 className={`text-lg font-bold ${patrickHand.className}`}>{title}</h3>
+      <p className='text-sm text-gray-600'>{children}</p>
+    </motion.div>
+  );
+}
 
 export default function Home() {
   return (
     <main
-      className={`flex min-h-screen flex-col items-center justify-between p-24 ${inter.className}`}
+      className={`relative min-h-screen ${nunitoSans.className} text-gray-800 overflow-x-hidden`}
     >
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">src/pages/index.js</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* Latar Belakang Gradien Halus */}
+      <div className='absolute inset-0 -z-20 bg-gradient-to-br from-[#fff4f0] to-[#ffe9e3]'></div>
+
+      {/* Hero Section - Kesan Pertama yang Kuat */}
+      <section className='px-6 py-16 text-center'>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+        >
+          <h1
+            className={`text-4xl md:text-5xl font-bold text-gray-800 leading-tight ${patrickHand.className}`}
           >
-            By{' '}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
-
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700/10 after:dark:from-sky-900 after:dark:via-[#0141ff]/40 before:lg:h-[360px]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
+            Ubah Momen Spesial Jadi Gantungan Kunci
+            <motion.span
+              animate={{ rotate: [0, 20, -15, 10, -5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
+            >
+              ✨
+            </motion.span>
+          </h1>
+          <p className='max-w-xl mx-auto mt-4 text-base text-gray-600 md:text-lg'>
+            Setiap gantungan kunci akrilik saya digambar{' '}
+            <b>sepenuhnya dengan tangan</b>. Bukan sekadar produk, tapi sebuah
+            karya seni personal untuk kado, kenang-kenangan, atau koleksi
+            pribadimu. 🫶🏻
           </p>
-        </a>
+        </motion.div>
+      </section>
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
+      {/* Galeri Interaktif - Pamerkan Karyamu */}
+      <section className='py-10'>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
+          <h2
+            className={`text-3xl text-center mb-6 font-bold ${patrickHand.className}`}
+          >
+            Hasil Karya Saya
           </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
+          <div className='flex gap-4 px-6 pb-6 overflow-x-auto hide-scrollbar cursor-grab lg:px-32'>
+            {[1, 2, 3, 4, 5, 6].map(
+              (
+                i // Tambah lebih banyak gambar untuk digeser
+              ) => (
+                <motion.div
+                  key={i}
+                  className='flex-shrink-0 w-64 overflow-hidden transition-transform duration-300 transform rounded-md shadow-sm h-80 hover:scale-105'
+                  whileHover={{ rotate: Math.random() > 0.5 ? 2 : -2 }} // Efek putaran acak saat hover
+                >
+                  <Image
+                    src={`/gallery/gantungan${i}.jpg`}
+                    alt={`Contoh gantungan kunci custom ${i}`}
+                    width={300}
+                    height={400}
+                    className='object-cover w-full h-full bg-white'
+                  />
+                </motion.div>
+              )
+            )}
+          </div>
+        </motion.div>
+      </section>
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
+      {/* Keunggulan Produk (Why Choose Us) - Membangun Kepercayaan */}
+      <section className='px-6 py-16 bg-white/70 backdrop-blur-sm'>
+        <motion.div
+          className='max-w-4xl mx-auto'
+          initial='hidden'
+          whileInView='visible'
+          viewport={{ once: true }}
+          variants={containerVariants}
         >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
+          <h2
+            className={`text-3xl text-center mb-8 font-bold ${patrickHand.className}`}
+          >
+            Kenapa Gantungan Kunci Kami Spesial?
           </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Discover and deploy boilerplate example Next.js&nbsp;projects.
-          </p>
-        </a>
+          <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
+            <FeatureCard icon={<BsPaletteFill />} title='100% Handmade'>
+              Setiap goresan digambar dengan teliti, menghasilkan karya yang
+              unik dan personal.
+            </FeatureCard>
+            <FeatureCard icon={<BsFillGiftFill />} title='Hadiah Sempurna'>
+              Desain custom yang cocok untuk ulang tahun, wisuda, atau hari
+              spesial lainnya.
+            </FeatureCard>
+            <FeatureCard icon={<FaCheckCircle />} title='Kualitas Terjamin'>
+              Slot terbatas (hanya 5 per batch) agar setiap pesanan mendapat
+              perhatian maksimal.
+            </FeatureCard>
+          </div>
+        </motion.div>
+      </section>
 
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
+      {/* Cara Pesan (How to Order) - Memudahkan Pelanggan */}
+      <section className='px-6 py-16'>
+        <motion.div
+          className='max-w-2xl mx-auto'
+          initial='hidden'
+          whileInView='visible'
+          viewport={{ once: true }}
+          variants={containerVariants}
         >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
+          <h2
+            className={`text-3xl text-center mb-8 font-bold ${patrickHand.className}`}
+          >
+            Cara Pemesanan Super Gampang!
           </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
+          <ol className='space-y-4'>
+            <motion.li
+              variants={itemVariants}
+              className='flex items-center gap-4'
+            >
+              <div className='flex items-center justify-center h-10 text-xl font-bold text-white bg-green-500 rounded-full min-w-10'>
+                1
+              </div>
+              <p>
+                Hubungi saya via <b>WhatsApp</b> untuk diskusi konsep dan kirim
+                foto referensi (rasio 1:1 ya!).
+              </p>
+            </motion.li>
+            <motion.li
+              variants={itemVariants}
+              className='flex items-center gap-4'
+            >
+              <div className='flex items-center justify-center h-10 text-xl font-bold text-white bg-yellow-500 rounded-full min-w-10'>
+                2
+              </div>
+              <p>
+                Saya akan mulai proses gambar (estimasi 1-5 hari). Kamu dapat{' '}
+                <b>1x revisi gratis</b> jika perlu.
+              </p>
+            </motion.li>
+            <motion.li
+              variants={itemVariants}
+              className='flex items-center gap-4'
+            >
+              <div className='flex items-center justify-center h-10 text-xl font-bold text-white bg-pink-500 rounded-full min-w-10'>
+                3
+              </div>
+              <p>
+                Setelah desain final, gantungan kunci siap dikirim ke rumahmu!
+              </p>
+            </motion.li>
+          </ol>
+        </motion.div>
+      </section>
+
+      {/* CTA (Call to Action) - Ajak Bertindak! */}
+      <section className='px-6 py-12 text-center bg-white/70 backdrop-blur-sm'>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className={`text-3xl mb-2 font-bold ${patrickHand.className}`}>
+            Siap Punya Gantungan Unikmu?
+          </h2>
+          <p className='mb-6 text-gray-600'>
+            Slot terbatas loh, jangan sampai kehabisan!
           </p>
-        </a>
-      </div>
+          <div className='flex flex-col items-center gap-4 md:flex-row md:justify-center'>
+            <motion.button
+              onClick={() =>
+                window.open(
+                  'https://wa.me/6285722358947',
+                  '_blank',
+                  'noopener,noreferrer'
+                )
+              }
+              className='flex items-center justify-center w-full gap-3 px-8 py-4 text-lg font-bold text-white transition-all transform bg-green-500 rounded-full shadow-lg md:w-auto hover:bg-green-600 hover:scale-105'
+              whileHover={{ scale: 1.05 }}
+            >
+              <FaWhatsapp /> Pesan Sekarang
+            </motion.button>
+            <motion.button
+              onClick={() =>
+                window.open(
+                  'https://instagram.com/_cosmoslight',
+                  '_blank',
+                  'noopener,noreferrer'
+                )
+              }
+              className='flex items-center justify-center w-full gap-3 px-8 py-4 text-lg font-bold text-gray-800 transition-all transform bg-white rounded-full shadow-lg md:w-auto hover:bg-gray-100 hover:scale-105'
+              whileHover={{ scale: 1.05 }}
+            >
+              <FaInstagram /> Cek Instagram
+            </motion.button>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Footer */}
+      <footer className='py-6 text-sm text-center text-gray-500'>
+        <p>
+          &copy; {new Date().getFullYear()} Gantungan Kunci Custom. Dibuat
+          dengan ❤️.
+        </p>
+      </footer>
     </main>
-  )
+  );
 }
